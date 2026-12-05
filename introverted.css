@@ -1,0 +1,462 @@
+/* =========================================
+   THE LONELY INTROVERT
+   Quiet thoughts. Muted colours. Heavy silence.
+========================================= */
+
+/* ---------- COLOUR VARIABLES ---------- */
+
+:root {
+    --page-bg: #D8E0E8;
+    --text-color: #303945;
+    --nav-bg: #292B46;
+    --accent: #8A9FB5;
+
+    --box-text: #303945;
+    --box-shadow: rgba(42, 52, 67, 0.15);
+}
+
+/* ---------- GLOBAL STYLES ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--page-bg);
+    color: var(--text-color);
+    font-family: "Architects Daughter", cursive;
+    overflow-x: hidden;
+}
+
+/* ---------- FLOATING DOT BACKGROUND ---------- */
+
+
+.dot-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-dot {
+    position: absolute;
+    left: var(--left);
+    bottom: -30px;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: var(--dot-color);
+    opacity: 0;
+
+    animation: dot-float var(--duration) var(--delay) linear infinite;
+}
+
+@keyframes dot-float {
+    0% {
+        transform: translate3d(0, 0, 0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.65;
+    }
+
+    85% {
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: translate3d(var(--drift), -110vh, 0);
+        opacity: 0;
+    }
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ---------- MAIN CONTENT ---------- */
+
+.content {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 32px, 1000px);
+    margin: 0 auto;
+    padding: 35px 0 70px;
+}
+
+/* ---------- CHAPBOOK COVER ---------- */
+
+.cover {
+    min-height: 300px;
+    padding: 55px 25px;
+    margin: 20px 0 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        #C4D3E0,
+        #DCE3E9 55%,
+        #AABACB
+    );
+
+    border: 1px solid rgba(77, 96, 119, 0.2);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(47, 61, 79, 0.1);
+}
+
+.cover h1 {
+    margin: 0;
+    font-family: "Unkempt", cursive;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    line-height: 1.15;
+    color: #303D4D;
+    text-shadow: 2px 3px 0 rgba(255, 255, 255, 0.35);
+}
+
+.cover p {
+    max-width: 600px;
+    margin: 18px 0 0;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+/* ---------- SECTION HEADINGS ---------- */
+
+.sect {
+    margin: 40px 0 20px;
+    text-align: center;
+    font-family: "Unkempt", cursive;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    color: #35465A;
+}
+
+section {
+    margin-bottom: 35px;
+}
+
+/* ---------- INTRODUCTION ---------- */
+
+#introduction {
+    padding: 28px;
+    margin: 25px 0 40px;
+
+    background: linear-gradient(
+        135deg,
+        #aecce7,
+        #97b3ca,
+        #89a1b7
+    );
+
+    border: 1px solid rgba(77, 96, 119, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(47, 61, 79, 0.08);
+
+    line-height: 1.9;
+}
+
+#introduction h2 {
+    margin-top: 0;
+    font-family: "Unkempt", cursive;
+    color: #35465A;
+}
+
+/* =========================================
+   POEM BOXES
+========================================= */
+
+
+
+/* Individual poem colours */
+
+.poem-box-1  { background: #ecf3f9; }
+.poem-box-2  { background: #DCE5EC; }
+.poem-box-3  { background: #CCD9E5; }
+.poem-box-4  { background: #C1D0DE; }
+.poem-box-5  { background: #B7C7D6; }
+.poem-box-6  { background: #ADBFCF; }
+.poem-box-7  { background: #A1B3C4; }
+.poem-box-8  { background: #96A8BA; }
+.poem-box-9  { background: #899DB0; }
+.poem-box-10 { background: #7D92A7; }
+.poem-box-11 { background: #71869B; }
+.poem-box-12 { background: #65798E; }
+.poem-box-13 { background: #566A7F; }
+
+/* Poem titles */
+
+.poem-box label {
+    display: block;
+    padding: 18px 20px;
+
+    font-family: "Unkempt", cursive;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+
+    color: #303945;
+    cursor: pointer;
+    user-select: none;
+
+    transition:
+        background-color 0.2s ease,
+        letter-spacing 0.2s ease;
+}
+
+/* Hide the checkbox without removing it from keyboard navigation */
+
+
+
+
+/* ---------- EXPANDABLE POEM TEXT ---------- */
+
+
+/* Keyboard accessibility */
+
+.poem-box input[type="checkbox"]:focus-visible + label {
+    outline: 2px solid #35465A;
+    outline-offset: -3px;
+    border-radius: 8px;
+}
+
+/* Keep text readable in the final two poems */
+
+.poem-box-12 label,
+.poem-box-12 .poem-content,
+.poem-box-13 label,
+.poem-box-13 .poem-content {
+    color: #F5F6F8;
+}
+
+@keyframes poem-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ---------- MAIN POEM TEXT ---------- */
+
+.main-content {
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+/* ---------- THE .U. INTERACTION ---------- */
+
+.u-face {
+    display: block;
+    margin: 35px auto 12px;
+    padding: 14px 28px;
+
+    font-family: "Architects Daughter", cursive;
+    font-size: 2.5rem;
+    color: #35465A;
+
+    background: #E8EDF1;
+    border: 2px solid #8A9FB5;
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.u-face:hover {
+    transform: scale(1.05);
+    background: #F1F4F7;
+}
+
+.u-face:focus-visible {
+    outline: 3px solid #35465A;
+    outline-offset: 4px;
+}
+
+.u-message {
+    text-align: center;
+    line-height: 1.8;
+    color: #35465A;
+}
+
+/* ---------- FOOTER ---------- */
+
+footer {
+    margin-top: 55px;
+    padding: 25px 10px;
+    text-align: center;
+    color: #536477;
+    font-size: 0.9rem;
+}
+
+/* ---------- MOBILE LAYOUT ---------- */
+
+
+/* ---------- MOBILE LAYOUT ---------- */
+
+@media (max-width: 600px) {
+    .content {
+        width: calc(100% - 20px);
+        padding-top: 20px;
+    }
+
+    .cover {
+        min-height: 240px;
+        padding: 35px 18px;
+        margin-top: 15px;
+    }
+
+    #introduction {
+        padding: 20px;
+    }
+
+    .poem-box {
+        width: 96%;
+        margin: 18px auto;
+        padding: 6px;
+    }
+
+    .poem-box label {
+        padding: 15px 10px;
+        font-size: 1.1rem;
+    }
+
+    .poem-content {
+        padding: 0 12px 18px;
+    }
+}
+
+/* ---------- ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+        /* =========================
+           NAVIGATION BAR
+        ========================= */
+
+        .first {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+
+            width: 100%;
+            min-height: 80px;
+            padding: 10px 25px;
+            margin: 0 auto 30px;
+
+            background: linear-gradient(
+                110deg,
+                #252436 0%,
+                #292B46 55%,
+                #354C78 100%
+            );
+
+            border-radius: 16px;
+            box-sizing: border-box;
+
+            transition: background 0.8s ease;
+        }
+
+        .logo {
+            display: block;
+            flex-shrink: 0;
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .first ul {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px 20px;
+
+            list-style: none;
+            margin: 0 0 0 auto;
+            padding: 0;
+        }
+
+        .first a {
+            display: inline-block;
+            color: #F0E6D2;
+            font-family: 'Unkempt', cursive;
+            font-size: 18px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .first a:hover,
+        .first a:focus-visible {
+            color: #E4C878;
+        }
+
+
+.poem-box {
+    width: 80%;
+    margin: 50px auto;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.poem-box input {
+    display: none;
+}
+
+.poem-box label {
+    display: block;
+    padding: 20px;
+    color: #2F2925;
+    font-size: 30px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.poem-content {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    font-family: Architects Daughter;
+    transition: max-height 0.8s ease, opacity 0.5s ease;
+    white-space: pre-line;
+    line-height: 1.2;
+}
+
+.poem-box input:checked ~ .poem-content {
+    max-height: 5000px;
+    opacity: 1;
+}

@@ -1,67 +1,71 @@
 body {
-    background-color:#E8DDC8;
+    background-color: #E8DDC8;
     font-family: 'Architects Daughter', cursive;
 }
 
-.first {
-    display: flex;
-    list-style: none;
-    text-decoration: none;
-    gap: 20px;
-    justify-content: right;
-    align-items: center; /* FIX: Centers everything perfectly vertically */
+        /* =========================
+           NAVIGATION BAR
+        ========================= */
 
-    width: 100%;
-    min-height: 70px;
-    padding: 15px 25px;   /* FIX: Slightly more internal breathing room */ 
-    margin-bottom: 25px;
-    box-sizing: border-box;
+        .first {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
 
-    background: linear-gradient(
-        110deg,
-        #252436 0%,
-        #292B46 55%,
-        #354C78 100%
-    );
+            width: 100%;
+            min-height: 80px;
+            padding: 10px 25px;
+            margin: 0 auto 30px;
 
-    border-radius: 16px;
-    transition: background-color 0.8s ease, background 0.8s ease;
-}
+            background: linear-gradient(
+                110deg,
+                #252436 0%,
+                #292B46 55%,
+                #354C78 100%
+            );
 
-.first ul {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    list-style: none;
-    gap: 20px;
+            border-radius: 16px;
+            box-sizing: border-box;
 
-    margin: 0 0 0 auto !important; /* FIX: Removed top margin so links stay vertically centered */
-    padding: 0;
-}
+            transition: background 0.8s ease;
+        }
 
+        .logo {
+            display: block;
+            flex-shrink: 0;
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
 
-.first a {
-    display: inline-block;
-    text-decoration: none;
-    font-family: 'Unkempt', cursive;
-    font-size: 18px;
-    color: #F0E6D2;
-    transition: color 0.3s ease;
-}
+        .first ul {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px 20px;
 
-.first a:hover {
-    color: #E4C878;
-}
+            list-style: none;
+            margin: 0 0 0 auto;
+            padding: 0;
+        }
 
-.logo {
-  display: block;
-  flex-shrink: 0;
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  border-radius: 50%;
-  margin-right: auto !important;
-}
+        .first a {
+            display: inline-block;
+            color: #F0E6D2;
+            font-family: 'Unkempt', cursive;
+            font-size: 18px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .first a:hover,
+        .first a:focus-visible {
+            color: #E4C878;
+        }
+
 .cover {
     width: 100%;
     height: 500px;
@@ -88,7 +92,8 @@ body {
     font-size: 50px;
 }
 
-.banner-text, .banner-text p {
+.banner-text,
+.banner-text p {
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
 }
 
@@ -141,9 +146,10 @@ body {
     border-radius: 20px;
     margin-bottom: 20px;
 }
-.sect{
+
+.sect {
     padding: 30px;
-   margin-bottom: 20px;
+    margin-bottom: 20px;
 }
 
 #introduction {
@@ -154,7 +160,7 @@ body {
     margin-bottom: 20px;
 }
 
-.links-poems a{
+.links-poems a {
     text-decoration: none;
     font-size: 20px;
     color: #534f45;
@@ -252,40 +258,40 @@ body {
 }
 
 .poem-box.light {
-background-color: #F7E7A1;
-color: #65516F;
+    background-color: #F7E7A1;
+    color: #65516F;
 }
 
 .poem-box.light label,
 .poem-box.light .poem-content {
-color: #65516F;
+    color: #65516F;
 }
 
 .poem-box.dark {
-background-color: #292B46;
-color: #D4C6F0;
+    background-color: #292B46;
+    color: #D4C6F0;
 }
 
 .poem-box.dark label,
 .poem-box.dark .poem-content {
-color: #D4C6F0;
+    color: #D4C6F0;
 }
 
 .poem-box.unearthly-intro {
-background: linear-gradient(
-135deg,
-#F7E7A1 0%,
-#E9AD69 25%,
-#C8A5C9 50%,
-#56517D 75%,
-#292B46 100%
-);
-color: #292B46;
+    background: linear-gradient(
+        135deg,
+        #F7E7A1 0%,
+        #E9AD69 25%,
+        #C8A5C9 50%,
+        #56517D 75%,
+        #292B46 100%
+    );
+    color: #292B46;
 }
 
 .poem-box.unearthly-intro label,
 .poem-box.unearthly-intro .poem-content {
-color: #292B46;
+    color: #292B46;
 }
 
 .unearthly-cover {
@@ -332,29 +338,28 @@ color: #292B46;
 }
 
 .poem-box.people-intro {
-
-  background:
-    radial-gradient(
-      ellipse at top left,
-      #F7F4BF 0%,
-      transparent 32%
-    ),
-    radial-gradient(
-      ellipse at top right,
-      #0482E6 0%,
-      transparent 58%
-    ),
-    radial-gradient(
-      ellipse at bottom left,
-      #E58D55 0%,
-      transparent 58%
-    ),
-    radial-gradient(
-      ellipse at bottom right,
-      #071A40 0%,
-      transparent 58%
-    ),
-    #817674;
+    background:
+        radial-gradient(
+            ellipse at top left,
+            #F7F4BF 0%,
+            transparent 32%
+        ),
+        radial-gradient(
+            ellipse at top right,
+            #0482E6 0%,
+            transparent 58%
+        ),
+        radial-gradient(
+            ellipse at bottom left,
+            #E58D55 0%,
+            transparent 58%
+        ),
+        radial-gradient(
+            ellipse at bottom right,
+            #071A40 0%,
+            transparent 58%
+        ),
+        #817674;
 }
 
 .poem-box.people-intro label,
@@ -415,7 +420,7 @@ color: #292B46;
             transparent 75%
         ),
         #EAB6B6;
-        color:#54322E;
+    color: #54322E;
 }
 
 .poem-box.cupcakes {
@@ -449,12 +454,8 @@ color: #292B46;
     color: inherit;
 }
 
-
-
-
 .poem-box.dream-box {
     background-color: #252B50;
-
     background-image:
         radial-gradient(circle, #FFF8D6 1px, transparent 1.5px),
         radial-gradient(circle, #C9D7FF 1.2px, transparent 1.8px),
@@ -462,7 +463,6 @@ color: #292B46;
         radial-gradient(circle, #A9A0D0 1px, transparent 1.5px),
         radial-gradient(circle, #FFF8D6 2px, transparent 2.5px),
         radial-gradient(circle, #777EAF 1px, transparent 1.5px);
-
     background-size:
         83px 117px,
         137px 91px,
@@ -470,7 +470,6 @@ color: #292B46;
         109px 173px,
         223px 197px,
         157px 131px;
-
     background-position:
         7px 29px,
         43px 11px,
@@ -478,7 +477,6 @@ color: #292B46;
         17px 83px,
         131px 23px,
         61px 107px;
-
     border: 1px solid #777EAF;
     box-shadow: 0 0 15px #777EAF33;
 }
@@ -487,7 +485,6 @@ color: #292B46;
 .poem-box.dream-box .poem-content {
     color: #F0EEFF;
 }
-
 
 /* Star canvas behind the poem content */
 .poem-box.dream-box {
@@ -510,8 +507,6 @@ color: #292B46;
     color: #F0EEFF;
 }
 
-
-
 #treeCanvas,
 #leafTrailCanvas {
     position: fixed;
@@ -532,16 +527,12 @@ nav.first {
     padding-top: 10px;
 }
 
-
 body {
     margin-top: 0 !important;
     padding-top: 0 !important;
 }
 
-
-
 /* ===== CELESTIAL WATERMARK ===== */
-
 #celestial-bg {
     position: fixed !important;
     top: 0 !important;
@@ -638,9 +629,7 @@ body {
     font-size: 42px;
 }
 
-
 /* FINAL OVERRIDES — WALLS OF THE MIND */
-
 html,
 body.walls-of-the-mind-page {
     margin: 0;
@@ -687,7 +676,6 @@ body.walls-of-the-mind-page > main {
 }
 
 /* FIX: MAZE MUST BE A BACKGROUND */
-
 html,
 body.walls-of-the-mind-page {
     margin: 0 !important;
@@ -700,14 +688,11 @@ body.walls-of-the-mind-page #mind-maze {
     left: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
-
     width: 100vw !important;
     height: 100vh !important;
-
     display: block !important;
     margin: 0 !important;
     padding: 0 !important;
-
     z-index: 0 !important;
     pointer-events: none !important;
 }
@@ -717,7 +702,6 @@ body.walls-of-the-mind-page > main {
     position: relative;
     z-index: 1;
 }
-
 
 /* =================================
    WALLS OF THE MIND — POEM COLOURS
@@ -804,7 +788,6 @@ body.walls-of-the-mind-page .poem-box.mind-intro {
     border-radius: 50%;
 }
 
-
 /* HEADERS — Unkempt */
 h1,
 h2,
@@ -816,4 +799,43 @@ h3,
 /* BODY TEXT — Architects Daughter */
 .poem-content {
     font-family: 'Architects Daughter', cursive;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.first {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.content {
+    max-width: 750px !important;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.first a.selected {
+    color: #E4C878;
+    font-weight: bold;
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+.intro-a {
+    text-decoration: none;
+    color: #534f45;
+    font-size: 30px;
+    transition: color 0.3s ease;
+}
+
+.intro-a:hover {
+    color: #1a1715;
 }

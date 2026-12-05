@@ -1,0 +1,300 @@
+/* =========================
+   BASE & BACKGROUND
+========================= */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Architects Daughter', cursive;
+    background: linear-gradient(
+        180deg,
+        #1F2430 0%,
+        #4A5D73 25%,
+        #3b584e 48%,
+        #4e6657 62%,
+        #505741 78%,
+        #584d43 92%,
+        #4b4435 100%
+    );
+}
+
+
+.heart-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23F0E6D2' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M75 185 C85 130, 125 80, 175 45 C165 95, 135 135, 95 160 Z'/%3E%3Cpath d='M65 205 L175 45'/%3E%3Cpath d='M110 120 L132 115 M125 100 L148 96 M140 80 L160 77 M98 138 L116 135'/%3E%3Cpath d='M35 215 Q65 208, 95 215 T155 215' opacity='0.7'/%3E%3Cpath d='M50 226 Q75 221, 100 226 T140 226' opacity='0.45'/%3E%3Cpath d='M210 175 L210 195 M200 185 L220 185' opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 260px 260px;
+    animation: quillDrift 45s linear infinite;
+}
+
+
+@keyframes quillDrift {
+    0%   { background-position: 0 0; }
+    100% { background-position: 260px 260px; }
+}
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+.first {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    min-height: 80px;
+    padding: 10px 25px;
+    margin: 0 auto 30px;
+    box-sizing: border-box;
+    border-radius: 16px;
+    background: linear-gradient(
+        110deg,
+        #252436 0%,
+        #292B46 55%,
+        #354C78 100%
+    );
+    transition: background 0.8s ease;
+}
+
+.logo {
+    display: block;
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.first ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px 20px;
+    list-style: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+}
+
+.first a {
+    display: inline-block;
+    color: #F0E6D2;
+    font-family: 'Unkempt', cursive;
+    font-size: 18px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.first a:hover,
+.first a:focus-visible {
+    color: #E4C878;
+}
+
+.first a.selected {
+    color: #E4C878;
+    font-weight: bold;
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+/* =========================
+   LAYOUT & BANNERS
+========================= */
+.cover {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+}
+
+.banner {
+    width: 100%;
+    height: 500px;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.banner-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #ffffff;
+}
+
+.banner-text h1 {
+    font-size: 50px;
+}
+
+.banner-text,
+.banner-text p {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.main-content {
+    width: 80%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.sect {
+    padding: 30px;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   SECTIONS & LINKS
+========================= */
+.poems {
+    text-align: center;
+    background-color: #cebfa3;
+    color: #2F2925; /* Changed from #c2a693 so text is readable against #cebfa3 */
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+#whatpoems,
+#introduction {
+    text-align: center;
+    background-color: #cebfa3;
+    color: #2F2925;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.links-poems a {
+    text-decoration: none;
+    font-size: 20px;
+    color: #534f45;
+}
+
+.links-poems a:hover {
+    color: #1a1715;
+}
+
+.links-poems ul {
+    padding-left: 30px;
+    list-style: none;
+}
+
+.links-poems li {
+    margin: 8px 0;
+}
+
+.intro-a {
+    text-decoration: none;
+    color: #534f45;
+    font-size: 30px;
+    transition: color 0.3s ease;
+}
+
+.intro-a:hover {
+    color: #1a1715;
+}
+
+.poem-title {
+    display: inline-block;
+    color: inherit;
+    font-family: 'Unkempt', cursive;
+    font-size: 30px;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.poem-title:hover {
+    color: #FFFFFF;
+    transform: scale(1.05);
+}
+
+.poem-title:active {
+    transform: scale(0.98);
+}
+
+/* =========================
+   POEM ACCORDION BOXES
+========================= */
+.poem-box {
+    position: relative;
+    z-index: 1;
+    width: 80%;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #cebfa3;
+    border-radius: 20px;
+}
+
+.poem-box input {
+    display: none;
+}
+
+.poem-box label {
+    display: block;
+    padding: 20px;
+    color: #E6E1D6;
+    font-family: 'Unkempt', cursive;
+    font-size: 30px;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* Dark text specifically for light-colored boxes */
+.poem-box.numbers-intro label {
+    color: #2F2925;
+}
+
+.poem-content {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.8s ease, opacity 0.5s ease;
+    color: #DCD7CC;
+    font-family: 'Architects Daughter', cursive;
+    white-space: pre-line;
+    line-height: 1.2;
+}
+
+.poem-box input:checked ~ .poem-content {
+    max-height: 5000px;
+    opacity: 1;
+}
+
+.poem-box.numbers-intro {
+    background:
+        radial-gradient(ellipse at 20% 25%, #F4D4E8 0%, transparent 48%),
+        radial-gradient(ellipse at 80% 30%, #B8D7F0 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 85%, #C7E7D1 0%, transparent 45%),
+        radial-gradient(ellipse at 25% 80%, #F5D49F 0%, transparent 50%),
+        #C9B9E8;
+    border-radius: 20px;
+}
+
+/* Individual Poem Box Themes */
+.poem-box-1  { background-color: #2B2D42; }
+.poem-box-2  { background-color: #4A5D73; }
+.poem-box-3  { background-color: #54685E; }
+.poem-box-4  { background-color: #2D3B49; } /* Added missing semicolon */
+.poem-box-5  { background-color: #7C6D6B; }
+.poem-box-6  { background-color: #6B5E4C; }
+.poem-box-7  {
+    background-color: #C8102E;
+    box-shadow: 0 8px 25px rgba(200, 16, 46, 0.5);
+}
+.poem-box-7 label { color: #ff7b8f; }
+.poem-box-8  { background-color: #4E6657; }
+.poem-box-9  { background-color: #7f7b6e; }
+.poem-box-10 { background-color: #6E6C65; }
+.poem-box-11 { background-color: #787265; }
+.poem-box-12 { background-color: #3a464e; }
+.poem-box-13 { background-color: #6E543B; }
+.poem-box-14 { background-color: #3B584E; }
+.poem-box-15 { background-color: #584d43; }
