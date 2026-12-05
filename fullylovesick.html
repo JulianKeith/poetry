@@ -32,6 +32,9 @@
 
   <main class="content">
 
+<div class="heart-background" aria-hidden="true"></div>
+
+
     <nav class="first">
         <img
             src="https://github.com/JulianKeith/Poetryfilesforthetaking/blob/main/Screenshot%202026-10-15%2007.39.04.png?raw=true"
@@ -584,8 +587,7 @@ They taste like before
 A sweet kiss.
 </div>
     </div>
-
-<script>
+    <script>
 const heartBackground = document.querySelector(".heart-background");
 
 if (heartBackground && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -597,11 +599,11 @@ if (heartBackground && !window.matchMedia("(prefers-reduced-motion: reduce)").ma
         "#FFF0F5"
     ];
 
-    for (let i = 0; i < 136; i++) {
+    for (let i = 0; i < 250; i++) {
         const heart = document.createElement("span");
 
         heart.className = "floating-heart";
-        heart.textContent = Math.random() > 0.5 ? "♥" : "♡";
+        heart.textContent = Math.random() > 0.4 ? "♥" : "♡";
 
         heart.style.setProperty("--left", Math.random() * 100 + "%");
         heart.style.setProperty("--size", (14 + Math.random() * 24) + "px");
@@ -618,7 +620,6 @@ if (heartBackground && !window.matchMedia("(prefers-reduced-motion: reduce)").ma
     }
 }
 </script>
-
 </main>
 </body>
 </html>

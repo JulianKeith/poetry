@@ -95,13 +95,6 @@ body {
    PAGE CONTENT
 ========================= */
 
-.content {
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
 .cover {
     display: block;
     width: 100%;
@@ -206,7 +199,7 @@ section {
 .poem-box label {
     display: block;
     padding: 20px;
-    color: #4c416b;
+    color: #534563;
     font-size: 30px;
     text-align: center;
     cursor: pointer;
@@ -227,7 +220,7 @@ section {
     opacity: 0;
 
     font-family: 'Architects Daughter', cursive;
-      color: #4c416b;
+      color: #5e5479;
 
     white-space: pre-line;
     line-height: 1.5;
@@ -246,14 +239,29 @@ section {
 
 /* Special poem text colors */
 
-.main-content {
-    width: 80%;
-    max-width: 1000px;
-    margin: 0 auto;
+.poem-box {
+    width: 80% !important;
+    max-width: 750px !important;
+    
 }
 
-.first {
+
+/* FLOATING HEART BACKGROUND */
+
+.heart-background {
+    position: fixed;
+    inset: 0;
     width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Keep the website content above the hearts */
+body > *:not(.heart-background) {
+    position: relative;
+    z-index: 1;
 }
 
 
@@ -308,7 +316,7 @@ nav.first,
     }
 
     10% {
-        opacity: 0.55;
+        opacity: 0.7;
     }
 
     50% {
@@ -327,7 +335,26 @@ nav.first,
     }
 }
 
-.first {
-    width: 140%;
-    right: 204px;
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .floating-heart {
+        animation: none;
+        display: none;
+    }
+}
+
+.heart-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Keep the navbar and poems above the hearts */
+nav.first,
+.poem-box,
+.main-content,
+.content {
+    position: relative;
+    z-index: 1;
 }
