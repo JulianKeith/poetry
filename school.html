@@ -13,7 +13,7 @@
 
     <title>Poetry Collection</title>
 
-    <link rel="stylesheet" href="fullylovesick.css">
+    <link rel="stylesheet" href="school.css">
 
     <link
         href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap"
@@ -44,6 +44,34 @@
             <li><a href="majorchapbooks.html">Major Chapbooks</a></li>
         </ul>
     </nav>
+
+<!-- =========================
+     SIX-MINUTE COUNTDOWN
+========================= -->
+<section class="countdown-section" aria-live="polite">
+
+    <div class="school-bell" id="schoolBell" aria-hidden="true">
+        🔔
+    </div>
+
+    <div class="countdown" id="countdown">06:00</div>
+
+    <p class="countdown-caption" id="countdownCaption">
+        there's still time.
+    </p>
+
+    <button class="end-link" id="endLink" type="button" hidden>
+        click for the end of the beginning.
+    </button>
+
+    <div class="final-message" id="finalMessage" hidden>
+        <p>the bell has rung.</p>
+        <p>the doors have closed.</p>
+        <p>and everyone has gone home.</p>
+        <p>thank you for being here.</p>
+    </div>
+
+</section>
 
     <div class="poem-box poem-box-1">
         <input type="checkbox" id="poem-1">
@@ -623,6 +651,109 @@ of us all together
 but none of us are smiling.
 </div>
 </div>
+<script>
+
+/* =========================
+   FAST COUNTDOWN
+========================= */
+
+const countdown = document.getElementById("countdown");
+const caption = document.getElementById("countdownCaption");
+const bell = document.getElementById("schoolBell");
+const endLink = document.getElementById("endLink");
+const finalMessage = document.getElementById("finalMessage");
+
+const SIX_HOURS = 6 * 60 * 60;
+const SPEED = 60;
+
+const startTime = Date.now();
+
+let timer = null;
+let finished = false;
+
+/* =========================
+   COUNTDOWN UPDATE
+========================= */
+
+function updateCountdown() {
+    if (finished) return;
+
+    const elapsed = Date.now() - startTime;
+
+    const remaining = Math.max(
+        0,
+        Math.ceil(SIX_HOURS - (elapsed / 1000) * SPEED)
+    );
+
+    const hours = Math.floor(remaining / 3600);
+    const minutes = Math.floor((remaining % 3600) / 60);
+    const seconds = remaining % 60;
+
+    countdown.textContent =
+        String(hours).padStart(2, "0") + ":" +
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+
+    if (remaining === 0) {
+        countdownFinished();
+    }
+}
+
+/* =========================
+   COUNTDOWN FINISHED
+========================= */
+
+function countdownFinished() {
+    if (finished) return;
+
+    finished = true;
+    clearInterval(timer);
+
+    countdown.textContent = "00:00:00";
+
+    caption.textContent =
+        "it is now the end of the beginning.";
+
+    endLink.hidden = false;
+    bell.classList.add("bell-finished");
+}
+
+/* =========================
+   THE FINAL CLICK
+========================= */
+
+endLink.addEventListener("click", function () {
+    if (!finished) return;
+
+    document.body.classList.add("ending");
+
+    bell.hidden = true;
+    countdown.hidden = true;
+    caption.hidden = true;
+    endLink.hidden = true;
+
+    finalMessage.hidden = false;
+
+    document.querySelectorAll(".poem-box input").forEach(input => {
+        input.checked = false;
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+/* =========================
+   START THE TIMER
+========================= */
+
+updateCountdown();
+
+timer = setInterval(updateCountdown, 50);
+
+
+</script>
 </main>
 </body>
 </html>

@@ -1,0 +1,400 @@
+/* =========================
+   BASE & BACKGROUND
+========================= */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Architects Daughter', cursive;
+    background: linear-gradient(
+    180deg,
+    #D5D9D2 0%,
+    #B9C6C6 30%,
+    #A6A9B8 65%,
+    #827E91 100%
+);
+}
+
+
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+.first {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    min-height: 80px;
+    padding: 10px 25px;
+    margin: 0 auto 30px;
+    box-sizing: border-box;
+    border-radius: 16px;
+    background: linear-gradient(
+        110deg,
+        #252436 0%,
+        #292B46 55%,
+        #354C78 100%
+    );
+    transition: background 0.8s ease;
+}
+
+.logo {
+    display: block;
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.first ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px 20px;
+    list-style: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+}
+
+.first a {
+    display: inline-block;
+    color: #F0E6D2;
+    font-family: 'Unkempt', cursive;
+    font-size: 18px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.first a:hover,
+.first a:focus-visible {
+    color: #E4C878;
+}
+
+.first a.selected {
+    color: #E4C878;
+    font-weight: bold;
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+/* =========================
+   LAYOUT & BANNERS
+========================= */
+.cover {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+}
+
+.banner {
+    width: 100%;
+    height: 500px;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.banner-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #ffffff;
+}
+
+.banner-text h1 {
+    font-size: 50px;
+}
+
+.banner-text,
+.banner-text p {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.main-content {
+    width: 80%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.sect {
+    padding: 30px;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   SECTIONS & LINKS
+========================= */
+.poems {
+    text-align: center;
+    background-color: #cebfa3;
+    color: #2F2925; /* Changed from #c2a693 so text is readable against #cebfa3 */
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+#whatpoems,
+#introduction {
+    text-align: center;
+    background-color: #cebfa3;
+    color: #2F2925;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.links-poems a {
+    text-decoration: none;
+    font-size: 20px;
+    color: #534f45;
+}
+
+.links-poems a:hover {
+    color: #1a1715;
+}
+
+.links-poems ul {
+    padding-left: 30px;
+    list-style: none;
+}
+
+.links-poems li {
+    margin: 8px 0;
+}
+
+.intro-a {
+    text-decoration: none;
+    color: #534f45;
+    font-size: 30px;
+    transition: color 0.3s ease;
+}
+
+.intro-a:hover {
+    color: #1a1715;
+}
+
+.poem-title {
+    display: inline-block;
+    color: inherit;
+    font-family: 'Unkempt', cursive;
+    font-size: 30px;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.poem-title:hover {
+    color: #FFFFFF;
+    transform: scale(1.05);
+}
+
+.poem-title:active {
+    transform: scale(0.98);
+}
+
+/* =========================
+   POEM ACCORDION BOXES
+========================= */
+.poem-box {
+    position: relative;
+    z-index: 1;
+    width: 80%;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #cebfa3;
+    border-radius: 20px;
+}
+
+.poem-box input {
+    display: none;
+}
+
+.poem-box label {
+    display: block;
+    padding: 20px;
+    color: #E6E1D6;
+    font-family: 'Unkempt', cursive;
+    font-size: 30px;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* Dark text specifically for light-colored boxes */
+.poem-box.numbers-intro label {
+    color: #2F2925;
+}
+
+.poem-content {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.8s ease, opacity 0.5s ease;
+    color: #DCD7CC;
+    font-family: 'Architects Daughter', cursive;
+    white-space: pre-line;
+    line-height: 1.2;
+}
+
+.poem-box input:checked ~ .poem-content {
+    max-height: 5000px;
+    opacity: 1;
+}
+
+
+/* Individual Poem Box Themes */
+.poem-box-1  { background-color: #71899C; }
+.poem-box-2  { background-color: #829BAF; }
+.poem-box-3  { background-color: #9BAE9B; }
+.poem-box-4  { background-color: #A49BB9; } /* Added missing semicolon */
+.poem-box-5  { background-color: #A78391; }
+.poem-box-6  { background-color: #C18F99; }
+.poem-box-7  { background-color: #8DA99D; }
+.poem-box-8  { background-color: #C4AD79; }
+.poem-box-9  { background-color: #668E91; }
+.poem-box-10 { background-color: #596B85; }
+.poem-box-11 { background-color: #D2B878; }
+.poem-box-12 { background-color: #B99155; }
+.poem-box-13 { background-color: #927D94; }
+.poem-box-14 { background-color: #A66F78; }
+
+
+/* =========================
+   SIX-MINUTE COUNTDOWN
+========================= */
+
+.countdown-section {
+    text-align: center;
+    padding: 35px 20px 55px;
+    margin-bottom: 35px;
+    color: #354052;
+}
+
+.school-bell {
+    font-size: 65px;
+    margin-bottom: 10px;
+    transition: transform 0.5s ease;
+}
+
+.countdown {
+    font-family: 'Unkempt', cursive;
+    font-size: 75px;
+    letter-spacing: 5px;
+}
+
+.countdown-caption {
+    font-size: 21px;
+    margin-top: 5px;
+}
+
+.end-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 20px;
+    border: none;
+    background: transparent;
+    color: #354052;
+    font-family: 'Unkempt', cursive;
+    font-size: 25px;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.end-link:hover {
+    color: #827E91;
+    transform: scale(1.05);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.final-message {
+    font-family: 'Unkempt', cursive;
+    font-size: 27px;
+    line-height: 1.7;
+    padding: 25px;
+    animation: message-appear 2s ease;
+}
+
+@keyframes message-appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   THE ENDING: RAIN
+========================= */
+
+body.ending {
+    background: linear-gradient(
+        180deg,
+        #747F8D 0%,
+        #626D7F 40%,
+        #4B5368 75%,
+        #34394D 100%
+    );
+    transition: background 2s ease;
+}
+
+body.ending .countdown-section {
+    color: #E0E1E6;
+}
+
+/* Falling rain */
+
+body.ending::before {
+    content: "";
+    position: fixed;
+    inset: -100% 0 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image: repeating-linear-gradient(
+        105deg,
+        transparent 0px,
+        transparent 18px,
+        rgba(225, 232, 240, 0.35) 19px,
+        transparent 20px,
+        transparent 42px
+    );
+
+    background-size: 100% 100%;
+    animation: rainfall 0.8s linear infinite;
+}
+
+body.ending > main {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes rainfall {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(50%);
+    }
+}
+
+/* Ending message */
+
+body.ending .final-message {
+    color: #E0E1E6;
+}
