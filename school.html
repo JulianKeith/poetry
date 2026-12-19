@@ -63,6 +63,7 @@
     <button class="end-link" id="endLink" type="button" hidden>
         click for the end of the beginning.
     </button>
+<div class="ending-layout">
 
     <div class="final-message" id="finalMessage" hidden>
         <p>the bell has rung.</p>
@@ -70,7 +71,7 @@
         <p>and everyone has gone home.</p>
         <p>thank you for being here.</p>
     </div>
-
+</div>
 </section>
 
     <div class="poem-box poem-box-1">
@@ -664,7 +665,7 @@ const endLink = document.getElementById("endLink");
 const finalMessage = document.getElementById("finalMessage");
 
 const SIX_HOURS = 6 * 60 * 60;
-const SPEED = 60;
+const SPEED = 1200;
 
 const startTime = Date.now();
 
@@ -754,6 +755,45 @@ timer = setInterval(updateCountdown, 50);
 
 
 </script>
+<div class="school-gate" aria-hidden="true">
+    <div class="gate-post"></div>
+    <div class="gate-panel gate-left"></div>
+    <div class="gate-panel gate-right"></div>
+    <div class="gate-post"></div>
+</div>
+
+<div class="umbrella-crowd" aria-hidden="true">
+    <span style="--umbrella: #FF4F6D"></span>
+    <span style="--umbrella: #FFB627"></span>
+    <span style="--umbrella: #45C9A5"></span>
+    <span style="--umbrella: #8B70E8"></span>
+    <span style="--umbrella: #FF7AC6"></span>
+    <span style="--umbrella: #38BDF8"></span>
+    <span style="--umbrella: #F26B38"></span>
+    <span style="--umbrella: #B8D936"></span>
+    <span style="--umbrella: #E85DAB"></span>
+    <span style="--umbrella: #5C83F6"></span>
+    <span style="--umbrella: #F5D547"></span>
+    <span style="--umbrella: #36B7B0"></span>
+    <span style="--umbrella: #A66BDB"></span>
+    <span style="--umbrella: #FF805E"></span>
+    <span style="--umbrella: #64C96B"></span>
+    <span style="--umbrella: #F05C8E"></span>
+    <span style="--umbrella: #4B9FE1"></span>
+    <span style="--umbrella: #E6A52E"></span>
+    <span style="--umbrella: #8D70C9"></span>
+    <span style="--umbrella: #36C6A0"></span>
+    <span style="--umbrella: #FF3D71"></span>
+<span style="--umbrella: #FFD166"></span>
+<span style="--umbrella: #06D6A0"></span>
+<span style="--umbrella: #9B5DE5"></span>
+<span style="--umbrella: #00BBF9"></span>
+</div>
+
+<div class="walking-umbrella" aria-hidden="true">
+        <div class="umbrella-top"></div>
+    </div>
 </main>
 </body>
 </html>
+
