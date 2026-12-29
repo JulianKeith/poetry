@@ -1,0 +1,225 @@
+
+/* ===== GENERAL ===== */
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #242832;
+    color: #F1EDE7;
+    font-family: 'Architects Daughter', cursive;
+}
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+.first {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    width: 100%;
+    min-height: 80px;
+    padding: 10px 25px;
+    margin: 0 auto 30px;
+
+    list-style: none;
+
+    background: linear-gradient(
+        110deg,
+        #252436 0%,
+        #292B46 55%,
+        #354C78 100%
+    );
+
+    border-radius: 16px;
+
+    transition: background 0.8s ease;
+}
+
+/* LOGO */
+
+.logo {
+    display: block;
+    flex-shrink: 0;
+
+    width: 60px;
+    height: 60px;
+
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* NAVIGATION LINKS */
+
+.first ul {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 12px 25px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+/* LINKS */
+
+.first a {
+    display: inline-block;
+
+    color: #F0E6D2;
+
+    font-family: 'Unkempt', cursive;
+    font-size: 18px;
+
+    text-decoration: none;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* HOVER */
+
+.first a:hover,
+.first a:focus-visible {
+    color: #E4C878;
+    transform: translateY(-2px);
+}
+
+
+/* ===== MAIN CONTENT ===== */
+
+.content {
+    width: 90%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding-bottom: 50px;
+}
+
+/* ===== POEM BOXES ===== */
+
+.poem-box {
+    width: 85%;
+    margin: 35px auto;
+    padding: 15px 20px;
+
+    border-radius: 20px;
+    box-sizing: border-box;
+
+    transition: background-color 0.5s ease;
+}
+
+.poem-box input {
+    display: none;
+}
+
+.poem-box label {
+    display: block;
+    padding: 15px;
+
+    font-family: 'Unkempt', cursive;
+    font-size: 30px;
+    text-align: center;
+
+    cursor: pointer;
+}
+
+.poem-content {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+
+    font-family: 'Architects Daughter', cursive;
+    white-space: pre-line;
+    line-height: 1.5;
+
+    transition:
+        max-height 0.8s ease,
+        opacity 0.5s ease;
+}
+
+.poem-box input:checked ~ .poem-content {
+    max-height: 6000px;
+    opacity: 1;
+    padding: 15px 10px;
+}
+
+/* ===== INDIVIDUAL STAGES ===== */
+
+.denial {
+    background-color: #D4C5A9;
+    color: #40382F;
+}
+
+.anger {
+    background-color: #A65E54;
+    color: #FFF0E8;
+}
+
+.bargaining {
+    background-color: #9D9D80;
+    color: #35392F;
+}
+
+.depression {
+    background-color: #727D91;
+    color: #F0F1F5;
+}
+
+.acceptance {
+    background-color: #454A5A;
+    color: #F1EDE7;
+}
+
+/* ===== ACCEPTANCE FONT CHANGE ===== */
+
+.acceptance-unkempt {
+    font-family: 'Unkempt', cursive;
+}
+
+.acceptance-architects {
+    font-family: 'Architects Daughter', cursive;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 600px) {
+
+    .first {
+        justify-content: center;
+        padding: 15px;
+    }
+
+    .first ul {
+        justify-content: center;
+        gap: 10px 15px;
+    }
+
+    .content {
+        width: 100%;
+        padding: 0 10px 30px;
+    }
+
+    .poem-box {
+        width: 100%;
+        padding: 10px;
+        margin: 20px auto;
+    }
+
+    .poem-box label {
+        font-size: 25px;
+    }
+
+    .poem-content {
+        font-size: 14px;
+    }
+}
