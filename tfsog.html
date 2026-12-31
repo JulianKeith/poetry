@@ -312,5 +312,374 @@ I enjoy that it’s the holidays.
 
     </main>
 
+<!-- FULLSCREEN POEM -->
+<div class="fullscreen-poem" id="fullscreenPoem">
+
+    <button class="close-poem" id="closePoem">×</button>
+
+    <div class="fullscreen-text" id="fullscreenText"></div>
+
+</div>
+
+
+<!-- AUTHOR DIALOGUE -->
+<div class="bts-overlay" id="btsOverlay">
+
+    <div class="bts-box">
+
+        <div class="bts-heading">behind the scenes.</div>
+
+        <div class="bts-dialogue" id="btsDialogue"></div>
+
+        <div class="bts-choices" id="btsChoices"></div>
+
+        <button class="next-poem" id="nextPoem">
+            NEXT POEM →
+        </button>
+
+    </div>
+
+</div>
+<script>
+
+const fullscreen = document.getElementById("fullscreenPoem");
+const fullscreenText = document.getElementById("fullscreenText");
+
+const btsOverlay = document.getElementById("btsOverlay");
+const btsDialogue = document.getElementById("btsDialogue");
+const btsChoices = document.getElementById("btsChoices");
+const nextPoem = document.getElementById("nextPoem");
+
+let currentStage = "";
+let currentQuestion = 0;
+
+const conversations = {
+
+    denial: [
+        {
+            author: "AUTHOR:\noh. hello.\n\nDid you read that?",
+
+            choices: [
+                {
+                    text: "Yes.",
+                    response: "AUTHOR:\nwell. what did you think?"
+                },
+                {
+                    text: "Not really.",
+                    response: "AUTHOR:\nthen why are you here?"
+                },
+                {
+                    text: "Who are you?",
+                    response: "AUTHOR:\n...the author?"
+                }
+            ]
+        },
+
+        {
+            author: "AUTHOR:\nDo you think the narrator misses them?",
+
+            choices: [
+                {
+                    text: "Obviously.",
+                    response: "AUTHOR:\nright. obvious."
+                },
+                {
+                    text: "I don't know.",
+                    response: "AUTHOR:\nneither do I, apparently."
+                },
+                {
+                    text: "Maybe they should move on.",
+                    response: "AUTHOR:\nthat's a little easier said than done."
+                }
+            ]
+        },
+
+        {
+            author: "AUTHOR:\n...\n\nOkay. I think that's enough questions.",
+
+            choices: [
+                {
+                    text: "Already?",
+                    response: "AUTHOR:\nyes. already."
+                },
+                {
+                    text: "You gave up.",
+                    response: "AUTHOR:\nI prefer the term 'concluded'."
+                }
+            ]
+        }
+    ],
+
+    anger: [
+        {
+            author: "AUTHOR:\nwell.\n\n It was so funny to write this and think of someone. It was certainly something.",
+
+            choices: [
+                {
+                    text: "It was very angry.",
+                    response: "AUTHOR:\n No, it was happy. Even a five year old would notice that. Would I show a five year old, that's a different question."
+                },
+                {
+                    text: "It was justified.",
+                    response: "AUTHOR:\nI didn't say it wasn't."
+                },
+                {
+                    text: "I liked it.",
+                    response: "AUTHOR:\nWHERE CAN WE MEET UP???"
+                }
+            ]
+        },
+
+        {
+            author: "AUTHOR:\nDo you think the narrator actually wanted to call?",
+
+            choices: [
+                {
+                    text: "Yes.",
+                    response: "AUTHOR:\n Well let's pretend like I actually did (I didn't.)"
+                },
+                {
+                    text: "No.",
+                    response: "AUTHOR:\n Sadly, that's the case."
+                }
+            ]
+        },
+
+        {
+            author: "AUTHOR:\nRight. I'm done interrogating you.",
+
+            choices: [
+                {
+                    text: "Finally.",
+                    response: "AUTHOR:\n... anymore and I start becoming like ANGER."
+                }
+            ]
+        }
+    ],
+
+    bargaining: [
+        {
+            author: "AUTHOR:\nso...\n\nWould you change anything? About your own life?",
+
+            choices: [
+                {
+                    text: "Yes.",
+                    response: "AUTHOR:\nwhat would you change?"
+                },
+                {
+                    text: "No.",
+                    response: "AUTHOR:\nreally?"
+                },
+                {
+                    text: "Everything.",
+                    response: "AUTHOR:\n...that's a lot."
+                }
+            ]
+        },
+
+        {
+            author: "AUTHOR:\nDo you think things would have been different?",
+
+            choices: [
+                {
+                    text: "Probably.",
+                    response: "AUTHOR:\nperhaps."
+                },
+                {
+                    text: "Not necessarily.",
+                    response: "AUTHOR:\nthat's fair."
+                }
+            ]
+        },
+
+        {
+            author: "AUTHOR:\nOkay. Before we go anything you wanna say before the next poem? No? Okay. Next poem.",
+            choices: []
+        }
+    ],
+
+    depression: [
+        {
+            author: "AUTHOR:\n...\n\nAre you still there?",
+
+            choices: [
+                {
+                    text: "Yes.",
+                    response: "AUTHOR:\nokay."
+                },
+                {
+                    text: "I'm not sure.",
+                    response: "AUTHOR:\nI know you're on Mars, I just can't prove it."
+                }
+            ]
+        },
+
+        {
+            author: "AUTHOR:\nI don't really know what to ask you.",
+
+            choices: [
+                {
+                    text: "Then don't.",
+                    response: "AUTHOR:\n...right."
+                },
+                {
+                    text: "Ask something else.",
+                    response: "AUTHOR:\nI think I'll pass."
+                }
+            ]
+        },
+
+        {
+            author: "AUTHOR:\nLet's move on before you start getting depressed from it.",
+
+            choices: []
+        }
+    ],
+
+    acceptance: [
+        {
+            author: "AUTHOR:\nwell.\n\nWe made it.",
+
+            choices: [
+                {
+                    text: "Did we?",
+                    response: "AUTHOR:\nIf only this was real life... I mean i hope i'll make it SOON."
+                },
+                {
+                    text: "Is that it?",
+                    response: "AUTHOR:\nI suppose."
+                },
+                {
+                    text: "What happens now?",
+                    response: "AUTHOR:\nI don't know."
+                }
+            ]
+        },
+
+        {
+            author: "AUTHOR:\nOKAY. Now want to read the deluxe version?",
+
+            choices: [
+
+                {
+                    text: "no.",
+                    response: "You're no fun. Go back to the main page."
+                },
+                { 
+                    text: 'YES!!!', 
+                    response: 'FINALLY SOMEONE WHO GETS IT.<a href="tfsogdeluxe.html">The Five Stages of Grief (DELUXE)</a>' 
+                },
+                {
+                    text: 'wtf.',
+                    response:'get the fuck out of here.'
+                },
+            ]
+        },
+    ],
+
+};
+
+
+document.querySelectorAll(".poem-box label").forEach(label => {
+
+    label.addEventListener("click", event => {
+
+        event.preventDefault();
+
+        const box = label.closest(".poem-box");
+
+        currentStage = [...box.classList]
+            .find(name => conversations[name]);
+
+        fullscreenText.innerHTML = "";
+
+        const poem = box.querySelector(".poem-content");
+
+        fullscreenText.innerHTML = poem.innerHTML;
+
+        fullscreen.classList.add("active");
+
+    });
+
+});
+
+
+document.getElementById("closePoem").addEventListener("click", () => {
+
+    fullscreen.classList.remove("active");
+
+    currentQuestion = 0;
+
+    btsOverlay.classList.add("active");
+
+    showDialogue();
+
+});
+
+
+function showDialogue() {
+
+    const dialogue = conversations[currentStage][currentQuestion];
+
+    btsDialogue.textContent = dialogue.author;
+
+    btsChoices.innerHTML = "";
+
+    nextPoem.style.display = "none";
+
+    dialogue.choices.forEach(choice => {
+
+        const button = document.createElement("button");
+
+        button.className = "bts-choice";
+        button.textContent = choice.text;
+
+        button.addEventListener("click", () => {
+
+            btsDialogue.innerHTML = choice.response;
+
+            btsChoices.innerHTML = "";
+
+            currentQuestion++;
+
+            if (currentQuestion < conversations[currentStage].length) {
+
+                const continueButton = document.createElement("button");
+
+                continueButton.className = "bts-choice";
+                continueButton.textContent = "Continue →";
+
+                continueButton.addEventListener("click", showDialogue);
+
+                btsChoices.appendChild(continueButton);
+
+            } else {
+
+                nextPoem.style.display = "block";
+
+            }
+
+        });
+
+        btsChoices.appendChild(button);
+
+    });
+
+    if (dialogue.choices.length === 0) {
+        nextPoem.style.display = "block";
+    }
+
+}
+
+nextPoem.addEventListener("click", () => {
+
+    btsOverlay.classList.remove("active");
+
+});
+</script>
+</body>
+</html>
+
+</script>
 </body>
 </html>
